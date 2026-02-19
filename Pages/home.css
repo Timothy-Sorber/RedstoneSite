@@ -1,0 +1,51 @@
+h1 {
+    align-self: center;
+}
+.home-icon {
+    width: 250px;
+    align-self: center;
+    border-radius: 10%;
+}
+.introduction {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+
+    background: linear-gradient(to bottom, rgba(100,0,0,0.5), rgba(255,0,0,0));
+    border-bottom: 1px dashed lightgray;
+}
+.socials {
+    display: flex;
+    gap: 16px;
+    padding: 8px;
+    border-left: 2px dashed var(--primary-color);
+    border-right: 2px dashed var(--primary-color);
+}
+.socials img {
+    width: 50px;
+    margin: 0px;
+    transition: transform 200ms ease, filter 200ms ease, margin 200ms ease;
+
+    filter: drop-shadow(0 0 15px black);
+}
+.socials img:hover {
+    transform: scale(1.25);
+    filter: drop-shadow(0 0 20px var(--primary-color));
+    margin: 0px 8px 0px 8px;
+}
+
+.yt-icon {
+    position: relative;
+}
+.yt-icon::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #FF0000;
+    mix-blend-mode: screen;
+}

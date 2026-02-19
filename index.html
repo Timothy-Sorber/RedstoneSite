@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Redstone_block180 - Home</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" href="Assets/icon.webp">
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                let currentPage = window.location.hash.substring(1) || "home";
+                const pages = document.querySelectorAll(".page");
+
+                pages.forEach(page => {
+                    if (page.id === currentPage) {
+                        page.classList.add("active");
+                    } else {
+                        page.classList.remove("active");
+                    }
+                });
+
+                const buttons = document.querySelectorAll(".navbar-button");
+
+                buttons.forEach(button => {
+                    button.addEventListener("click", function() {
+                        console.log("clicked");
+                        const target = button.parentElement.getAttribute("href").substring(1);
+
+                        pages.forEach(page => {
+                            if (page.id === target) {
+                                page.classList.add("active");
+                            } else {
+                                page.classList.remove("active");
+                            }
+                        });
+                    });
+                });
+            });
+        </script>
+    </head>
+    <body>
+        <header>
+            <nav class="navbar">
+                <a href="#home"><img src="Assets/icon.webp" alt="Redstone_block180 Icon" class="navbar-icon navbar-button"></a>
+                <a href="#about"><button class="navbar-button">About</button></a>
+                <a href="https://www.roblox.com/communities/16609074" target="_blank" rel="noopener noreferrer"><button class="navbar-button">Redvoxel</button></a>
+            </nav>
+        </header>
+        <main>
+            <iframe src="Pages/home.html" id="home" class="page home active"></iframe>
+            <div id="about" class="page about">
+                a
+            </div>
+        </main>
+        <footer>
+            <p>&copy; 2026 Redstone_block180.</p>
+            <span class="footer-note">Made with minimal AI usage. (Didn't entirely know what I was doing lol)</span>
+        </footer>
+    </body>
+</html>
