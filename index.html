@@ -9,29 +9,64 @@
             document.addEventListener("DOMContentLoaded", function() {
                 let currentPage = window.location.hash.substring(1) || "home";
                 const pages = document.querySelectorAll(".page");
+                const pageChildren = {};
 
                 pages.forEach(page => {
-                    if (page.id === currentPage) {
-                        page.classList.add("active");
-                    } else {
-                        page.classList.remove("active");
-                    }
+                    page.addEventListener("load", function() {
+                        const pageDoc = page.contentDocument || page.contentWindow.document;
+                        const elements = pageDoc.querySelectorAll(".transition-on-spawn");
+                        if (page.id === currentPage) {
+                            elements.forEach(el => el.classList.remove("hidden"));
+                            elements.forEach(el => el.classList.add("visible"));
+                        } else {
+                            elements.forEach(el => el.classList.remove("visible"));
+                            elements.forEach(el => el.classList.add("hidden"));
+                        }
+                    });
                 });
+
+                function showPage(pageId) {
+                    pages.forEach(page => {
+                        const visible = page.id === pageId;
+                        if (visible) {
+                            page.classList.add("active");
+                        } else {
+                            page.classList.remove("active");
+                        }
+
+                        const pageDoc = page.contentDocument || page.contentWindow.document;
+                        const elements = pageDoc.querySelectorAll(".transition-on-spawn");
+                        elements.forEach(el => {
+                            if (visible) {
+                                el.classList.remove("hidden");
+                                el.classList.add("visible");
+                            } else {
+                                el.classList.remove("visible");
+                                el.classList.add("hidden");
+                            }
+                        });
+                    });
+                }
+
+                function resizeFrames() {
+                    pages.forEach(page => {
+                        if (page.classList.contains("active")) {
+                            // page.style.height = page. + "px";
+                        }
+                    });
+                    requestAnimationFrame(resizeFrames);
+                }
+                resizeFrames();
+
+                showPage(currentPage);
 
                 const buttons = document.querySelectorAll(".navbar-button");
 
                 buttons.forEach(button => {
                     button.addEventListener("click", function() {
-                        console.log("clicked");
                         const target = button.parentElement.getAttribute("href").substring(1);
-
-                        pages.forEach(page => {
-                            if (page.id === target) {
-                                page.classList.add("active");
-                            } else {
-                                page.classList.remove("active");
-                            }
-                        });
+                        currentPage = target;
+                        showPage(target);
                     });
                 });
             });
@@ -47,13 +82,11 @@
         </header>
         <main>
             <iframe src="Pages/home.html" id="home" class="page home active"></iframe>
-            <div id="about" class="page about">
-                a
-            </div>
+            <iframe src="Pages/about.html" id="about" class="page about"></iframe>
         </main>
         <footer>
             <p>&copy; 2026 Redstone_block180.</p>
-            <span class="footer-note">Made with minimal AI usage. (Didn't entirely know what I was doing lol)</span>
+            <span class="footer-note">Made with little to no AI assistance. (Outside of AI autocomplete, that thing is goated)</span>
         </footer>
     </body>
 </html>
