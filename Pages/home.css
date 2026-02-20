@@ -21,7 +21,7 @@ h1, h2 {
 .introduction h1 {
     transform: translateY(-20px);
     opacity: 0;
-    filter: drop-shadow(0 0 15px black);
+    filter: drop-shadow(5px 5px 0px black) drop-shadow(0 0 10px black);
 }
 .introduction h1.visible {
     animation: 0.5s dropIn .25s ease forwards;
@@ -42,6 +42,7 @@ h1, h2 {
     width: 250px;
     align-self: center;
     border-radius: 10%;
+    filter: drop-shadow(5px 5px 0px black) drop-shadow(0 0 30px var(--primary-color));
 }
 .home-icon.visible {
     animation: dropIn .5s ease forwards;
@@ -87,7 +88,7 @@ h1, h2 {
     margin: 0px;
     transition: transform 200ms ease, filter 200ms ease, margin 200ms ease;
 
-    filter: drop-shadow(0 0 15px black);
+    filter: drop-shadow(5px 5px 0px black) drop-shadow(0 0 15px black);
 }
 .socials img.visible {
     animation: .25s riseIn 0.5s ease backwards;
@@ -95,6 +96,6 @@ h1, h2 {
 
 .socials img:hover {
     transform: scale(1.25) rotate(10deg);
-    filter: drop-shadow(0 0 20px var(--primary-color));
+    filter: drop-shadow(2px 2px 0px black) drop-shadow(0 0 20px var(--primary-color));
     margin: 0px 8px 0px 8px;
 }
